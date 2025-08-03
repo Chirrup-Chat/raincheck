@@ -1,0 +1,22 @@
+# Vapi Configuration
+# API Documentation: https://docs.vapi.ai/
+
+development:
+  api_key: <%= ENV['VAPI_API_KEY'] %>
+  phone_number_id: <%= ENV['VAPI_PHONE_NUMBER'] %>
+  base_url: 'https://api.vapi.ai'
+  
+production:
+  api_key: <%= ENV['VAPI_API_KEY'] %>
+  phone_number_id: <%= ENV['VAPI_PHONE_NUMBER'] %>
+  base_url: 'https://api.vapi.ai'
+
+# Voice settings
+voice:
+  provider: '11labs'
+  voice_id: '21m00Tcm4TlvDq8ikWAM'  # 11labs Rachel voice
+  
+# Model settings
+model:
+  provider: 'openai'
+  model: 'gpt-3.5-turbo'

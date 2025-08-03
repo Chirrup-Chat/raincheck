@@ -1,0 +1,96 @@
+# FareHarbor API Configuration for Raincheck
+# Configuration for Hawaii Glass Bottom Boats integration
+
+development:
+  app_key: <%= ENV['FAREHARBOR_APP_KEY'] %>
+  user_api_key: <%= ENV['FAREHARBOR_USER_API_KEY'] %>
+  shortname: <%= ENV['FAREHARBOR_SHORTNAME'] || 'bookingninja' %>
+  base_url: "https://fareharbor.com/api/external/v1"
+  rate_limits:
+    requests_per_second: 2
+    requests_per_hour: 1000
+  circuit_breaker:
+    failure_threshold: 5
+    success_threshold: 3
+    timeout_duration: 60
+  
+production:
+  app_key: <%= ENV['FAREHARBOR_APP_KEY'] %>
+  user_api_key: <%= ENV['FAREHARBOR_USER_API_KEY'] %>
+  shortname: <%= ENV['FAREHARBOR_SHORTNAME'] || 'bookingninja' %>
+  base_url: "https://fareharbor.com/api/external/v1"
+  rate_limits:
+    requests_per_second: 2
+    requests_per_hour: 950  # Buffer for production
+  circuit_breaker:
+    failure_threshold: 3    # More sensitive in production
+    success_threshold: 5    # Require more successes
+    timeout_duration: 120   # Longer timeout in production
+
+test:
+  app_key: "test_app_key"
+  user_api_key: "test_user_key"
+  shortname: "bookingninja"
+  base_url: "https://fareharbor.com/api/external/v1"
+  rate_limits:
+    requests_per_second: 10  # Faster for tests
+    requests_per_hour: 10000
+  circuit_breaker:
+    failure_threshold: 10
+    success_threshold: 2
+    timeout_duration: 5
+
+# Hawaii Glass Bottom Boats specific configuration
+company:
+  name: "Hawaii Glass Bottom Boats"
+  location: "Waikiki, Honolulu, Hawaii"
+  shortname: "bookingninja"
+  
+  # Default tour items for fallback
+  default_tours:
+    - id: "hgbb_001"
+      name: "Morning Glass Bottom Boat Tour"
+      description: "Experience the beauty of Waikiki coral reefs through our glass bottom viewing area"
+      duration: "2 hours"
+      capacity: 45
+      
+    - id: "hgbb_002" 
+      name: "Afternoon Glass Bottom Adventure"
+      description: "Perfect afternoon tour with snorkeling and underwater viewing"
+      duration: "2.5 hours"
+      capacity: 50
+      
+    - id: "hgbb_003"
+      name: "Sunset Glass Bottom Experience" 
+      description: "Magical sunset tour combining reef viewing with Hawaiian sunset"
+      duration: "3 hours"
+      capacity: 40
+      
+    - id: "hgbb_004"
+      name: "Island Hopping Glass Bottom Tour"
+      description: "Extended tour with multiple stops and underwater viewing"
+      duration: "4 hours"
+      capacity: 35
+
+# Rebooking preferences for automated rebooking
+rebooking:
+  search_window_days: 7        # Look 7 days ahead for availability
+  priority_order:
+    - same_tour_same_time       # Try to keep same tour and time
+    - same_tour_different_time  # Same tour, different time  
+    - different_tour_same_time  # Different tour, same time
+    - any_available            # Any available option
+  
+  customer_priorities:
+    vip: 1                     # VIP customers get first choice
+    returning: 2               # Returning customers  
+    large_party: 3             # Large parties (6+ people)
+    standard: 4                # Standard customers
+
+# Mock data settings for demo/fallback
+mock_data:
+  enabled: <%= ENV['USE_MOCK_DATA'] == 'true' %>
+  generate_realistic_availability: true
+  availability_percentage: 0.7  # 70% of slots show as available
+  average_capacity: 42
+  peak_hours: ["10:00", "14:00", "16:30"]

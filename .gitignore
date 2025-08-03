@@ -1,0 +1,94 @@
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Ruby
+*.gem
+*.rbc
+/.config
+/coverage/
+/InstalledFiles
+/pkg/
+/spec/reports/
+/spec/examples.txt
+/test/tmp/
+/test/version_tmp/
+/tmp/
+
+# Bundler
+/vendor/bundle
+/.bundle/
+Gemfile.lock
+
+# Ruby Version
+.ruby-version
+.rvmrc
+
+# Logs
+*.log
+logs/
+log/
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# API response cache
+cache/
+*.cache
+
+# Generated files
+coverage/
+doc/
+rdoc/
+
+# Local development
+.rerun.pid
+server.pid
+
+# Testing artifacts
+test_results/
+spec_results/
+
+# Development and testing files
+test_*.rb
+debug_*.rb
+demo_*.rb
+*_test.rb
+*_debug.rb
+*_demo.rb
+call_*_directly.sh
+test_live_*.sh
+
+# Development documentation
+PROJECT_PLAN.md
+*_TESTING.md
+*_TROUBLESHOOTING.md
+agents/
+VAPI_*.md
+VOICE_*.md
+CALL_*.md
+
+# Runtime files
+server.pid
+.rerun.pid

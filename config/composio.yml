@@ -1,0 +1,39 @@
+# Composio Configuration for Raincheck Weather Agent
+# This file configures the Ambee weather API integration through Composio
+
+development:
+  ambee:
+    # Ambee API configuration for weather data
+    # Location: Waikiki, Honolulu, Hawaii
+    location:
+      lat: 21.2762
+      lon: -157.8240
+      name: "Waikiki, Honolulu, Hawaii"
+    
+    # API endpoints for different weather data
+    endpoints:
+      current_weather: "https://api.ambeedata.com/weather/latest/by-lat-lng"
+      marine_data: "https://api.ambeedata.com/weather/marine/latest/by-lat-lng"
+      
+    # Monitoring frequency (minutes)
+    check_interval: 15
+    
+    # Request timeout (seconds)
+    timeout: 30
+
+production:
+  ambee:
+    location:
+      lat: 21.2762
+      lon: -157.8240
+      name: "Waikiki, Honolulu, Hawaii"
+    
+    endpoints:
+      current_weather: "https://api.ambeedata.com/weather/latest/by-lat-lng"
+      marine_data: "https://api.ambeedata.com/weather/marine/latest/by-lat-lng"
+      
+    check_interval: 15
+    timeout: 30
+
+# Note: API key should be set as environment variable AMBEE_API_KEY
+# Example: export AMBEE_API_KEY="your_api_key_here"
